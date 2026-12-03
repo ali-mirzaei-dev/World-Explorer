@@ -22,7 +22,7 @@
         <div class="divcontain py-5 px-10 justify-between items-center">
 
             <!--=======#1-1-1 LOGO =======-->
-            <div class="flex items-center gap-2.5">
+            <div id="logo" class="flex items-center gap-2.5">
                 <i class="icon text-accent text-3xl"></i>
                 <h4 class="text-text text-xl capitalize">world explorer</h4>
             </div>
@@ -63,18 +63,18 @@
 
                 <!--=======#2-1-2 BOTTOM =======-->
                 <div class="flex justify-between">
-                    <ul class="flex gap-2.5 text-lg *:capitalize *:border *:border-border *:rounded-full *:flex *:gap-2 *:items-center *:px-6 *:py-1.5 *:bg-surface *:hover:bg-surface-hover *:hover:cursor-pointer *:hover:-translate-y-1 *:duration-500">
+                    <ul class="flex flex-wrap lg:flex-nowrap gap-2.5 text-lg *:capitalize *:border *:border-border *:rounded-full *:flex *:gap-2 *:items-center *:px-6 *:py-1.5 *:bg-surface *:hover:bg-surface-hover *:hover:cursor-pointer *:hover:-translate-y-1 *:duration-500">
                         <li class="text-text activeTheme"><i class="icon text-2xl"></i> all</li>
                         <li class="text-text"><i class="icon text-2xl"></i> america</li>
                         <li class="text-text"><i class="icon text-2xl"></i> africa</li>
                         <li class="text-text"><i class="icon text-2xl"></i> asia</li>
                         <li class="text-text"><i class="icon text-2xl"></i> europe</li>
                     </ul>
-                    <div class="flex gap-2.5 bg-surface border border-border rounded-full px-5 items-center">
-                        <label for="sort" class="capitalize">sort by :</label>
+                    <div class="flex h-fit lg:h-auto bg-surface border border-border rounded-full items-start lg:items-center">
+                        <label for="sort" class="capitalize pr-2.5 pl-5">sort by :</label>
                         <select name="" id="sort" class="*:capitalize">
-                            <option value="Population">population</option>
-                            <option value="Area">area</option>
+                            <option value="Population">Population</option>
+                            <option value="Area">Area</option>
                             <option value="">placeholder</option>
                         </select>
                     </div>
@@ -84,7 +84,11 @@
 
             </section>
 
-
+            <!--==================#2-2 CARDS ==================-->
+            <ul id="cardsGrid" class="mb-20 px-10 gap-5 grid w-full mt-10 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-4 grid-rows-8 lg:grid-rows-4 2xl:grid-rows-2">
+            
+                
+            </ul>
 
 
 

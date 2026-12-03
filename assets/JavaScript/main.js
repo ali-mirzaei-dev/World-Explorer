@@ -5,7 +5,7 @@ async function getCountries() {
     const cachedCountries = localStorage.getItem('countries');
 
     if (cachedCountries) {
-        console.log('Loaded from localStorage');
+        // console.log('Loaded from localStorage');
 
         return JSON.parse(cachedCountries);
     }
@@ -39,7 +39,7 @@ async function getCountries() {
             hasMore = data.data.meta.more;
             offset += data.data.meta.count;
 
-            console.log(`Fetched ${countries.length} countries`);
+            // console.log(`Fetched ${countries.length} countries`);
         }
 
         localStorage.setItem(
@@ -47,7 +47,7 @@ async function getCountries() {
             JSON.stringify(countries)
         );
 
-        console.log('All countries saved successfully!');
+        // console.log('All countries saved successfully!');
 
         return countries;
 
@@ -58,5 +58,96 @@ async function getCountries() {
     }
 }
 getCountries().then((countries) => {
-    console.log('Total countries:', countries.length);
+    // console.log('Total countries:', countries.length);
 });
+
+
+const finalData = JSON.parse(localStorage.getItem('countries'))
+const cardsGrid = document.getElementById("cardsGrid")
+let card
+
+
+// ------- RENDER FLAG ------- //
+function cardRender(i) {
+
+    let flagExist = finalData[i].flag?.url_png || "assets/Images/placeHolder.PNG"
+    let nameExist = finalData[i].names?.common || "Unknown"
+    let capitalExist = finalData[i].capitals?.[0]?.name || "Unknown"
+    let continentExist = finalData[i].continents?.[0] || "Unknown"
+    let populationExist = finalData[i].population ?? "Unknown"
+
+    if (capitalExist == undefined) return
+    populationExist = (populationExist / 1000000).toFixed(2);
+
+    card = document.createElement("li")
+    card.className = "flex flex-col border border-border rounded-2xl"
+    card.innerHTML = `
+             <img class="w-full h-40 object-cover rounded-t-2xl" src="${flagExist}" alt="">
+
+             <div class="flex flex-col gap-4 px-2.5 bg-surface rounded-b-2xl py-1.5">
+                 <h6 class="text-text font-semibold text-2xl capitalize">${nameExist}</h6>
+
+                 <div class="flex flex-col pl-3 gap-1.5 **:text-text-secondary *:capitalize *:flex *:gap-1.5 *:items-center">
+                     <span>
+                         <i class="icon text-text!"></i>
+                         ${capitalExist}
+                     </span>
+
+                     <span>
+                         <i class="icon text-text!"></i>
+                         ${continentExist}
+                     </span>
+
+                     <span>
+                         <i class="icon text-text!"></i>
+                         popiulation: ${populationExist}M
+                     </span>
+                 </div>
+             </div>
+`
+
+    cardsGrid.append(card)
+}
+
+const cardsToRender = 8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+for (let i = 0; i < cardsToRender; i++) {
+    cardRender(i)
+}
+
+
+
+
+
+
+
+// ------- TEST AREA ------- //
+const logo = document.getElementById("logo")
+logo.addEventListener("click", () => {
+    // console.log(finalData[8]);
+    console.log(finalData[8]);
+
+
+})
