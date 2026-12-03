@@ -49,7 +49,7 @@
     }
 
     .divcontain {
-        @apply w-full flex justify-center content-start flex-wrap max-w-[1700px] px-3
+        @apply w-full flex justify-center content-start flex-wrap max-w-[1700px]
     }
 
     @media (min-width:2000px) {
@@ -58,9 +58,13 @@
         }
     }
 
+    /* -------------------------------------------------------------------- */
     .activeTheme {
-        @apply bg-primary text-text-black
+        @apply bg-primary text-text-black font-bold
+        /* @apply bg-primary! text-text-black! font-bold */
     }
+
+    /* -------------------------------------------------------------------- */
 
 }
 
@@ -72,4 +76,28 @@
 body {
     background-color: var(--color-background);
     color: var(--color-text);
+}
+
+.bgHero {
+
+    &::after {
+        content: "";
+        width: 66.666%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: -1;
+        background: linear-gradient(180deg, rgba(11, 18, 32, 0.062) 0%, #0b12203d 50%, #0b1220 85%);
+    }
+    &::before {
+        content: "";
+        width: 66.666%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: -1;
+        background: linear-gradient(270deg, rgba(11, 18, 32, 0.062) 0%, #0b12203d 50%, #0b1220 85%);
+    }
 }

@@ -13,12 +13,16 @@
     --text-lg--line-height: calc(1.75 / 1.125);
     --text-xl: 1.25rem;
     --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-6xl: 3.75rem;
+    --text-6xl--line-height: 1;
+    --font-weight-bold: 700;
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --color-primary: #14B8A6;
-    --color-primary-hover: #0D9488;
     --color-accent: #22D3EE;
     --color-background: #0B1220;
     --color-surface: #1E293B;
@@ -178,20 +182,44 @@
   }
 }
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .relative {
+    position: relative;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .right-0 {
+    right: 0px;
+  }
+  .-z-2 {
+    z-index: calc(2 * -1);
+  }
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
+  }
   .contents {
     display: contents;
   }
   .flex {
     display: flex;
   }
-  .table {
-    display: table;
+  .h-full {
+    height: 100%;
   }
-  .border-collapse {
-    border-collapse: collapse;
+  .w-1\/2 {
+    width: calc(1 / 2 * 100%);
   }
-  .resize {
-    resize: both;
+  .w-2\/3 {
+    width: calc(2 / 3 * 100%);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .flex-col {
+    flex-direction: column;
   }
   .flex-wrap {
     flex-wrap: wrap;
@@ -202,11 +230,11 @@
   .justify-between {
     justify-content: space-between;
   }
-  .gap-2 {
-    gap: calc(var(--spacing) * 2);
-  }
   .gap-2\.5 {
     gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-10 {
+    gap: calc(var(--spacing) * 10);
   }
   .rounded-full {
     border-radius: calc(infinity * 1px);
@@ -228,15 +256,42 @@
   .bg-surface {
     background-color: var(--color-surface);
   }
+  .object-cover {
+    object-fit: cover;
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
   .px-10 {
     padding-inline: calc(var(--spacing) * 10);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
   }
   .py-5 {
     padding-block: calc(var(--spacing) * 5);
   }
+  .pt-20 {
+    padding-top: calc(var(--spacing) * 20);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
   .text-3xl {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-6xl {
+    font-size: var(--text-6xl);
+    line-height: var(--tw-leading, var(--text-6xl--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
   }
   .text-xl {
     font-size: var(--text-xl);
@@ -248,31 +303,65 @@
   .text-text {
     color: var(--color-text);
   }
+  .text-text-secondary {
+    color: var(--color-text-secondary);
+  }
   .capitalize {
     text-transform: capitalize;
   }
-  .underline {
-    text-decoration-line: underline;
+  :is(.\*\:flex > *) {
+    display: flex;
   }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
+  :is(.\*\:items-center > *) {
+    align-items: center;
+  }
+  :is(.\*\:gap-2 > *) {
+    gap: calc(var(--spacing) * 2);
   }
   :is(.\*\:rounded-full > *) {
     border-radius: calc(infinity * 1px);
   }
+  :is(.\*\:border > *) {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  :is(.\*\:border-border > *) {
+    border-color: var(--color-border);
+  }
+  :is(.\*\:bg-surface > *) {
+    background-color: var(--color-surface);
+  }
   :is(.\*\:p-2 > *) {
     padding: calc(var(--spacing) * 2);
+  }
+  :is(.\*\:px-6 > *) {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  :is(.\*\:py-1\.5 > *) {
+    padding-block: calc(var(--spacing) * 1.5);
   }
   :is(.\*\:text-lg > *) {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
   }
+  :is(.\*\:text-text > *) {
+    color: var(--color-text);
+  }
+  :is(.\*\:capitalize > *) {
+    text-transform: capitalize;
+  }
   :is(.\*\:duration-500 > *) {
     --tw-duration: 500ms;
     transition-duration: 500ms;
   }
+  .placeholder\:text-text-secondary::placeholder {
+    color: var(--color-text-secondary);
+  }
   @media (hover: hover) {
+    :is(.\*\:hover\:-translate-y-1 > *):hover {
+      --tw-translate-y: calc(var(--spacing) * -1);
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
     :is(.\*\:hover\:cursor-pointer > *):hover {
       cursor: pointer;
     }
@@ -313,7 +402,6 @@
     flex-wrap: wrap;
     align-content: flex-start;
     justify-content: center;
-    padding-inline: calc(var(--spacing) * 3);
   }
   @media (min-width:2000px) {
     .divcontain {
@@ -337,6 +425,8 @@
   }
   .activeTheme {
     background-color: var(--color-primary);
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
     color: var(--color-text-black);
   }
 }
@@ -344,12 +434,27 @@ body {
   background-color: var(--color-background);
   color: var(--color-text);
 }
-@property --tw-border-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
+.bgHero::after {
+  content: "";
+  width: 66.666%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.062) 0%, #0b12203d 50%, #0b1220 85%);
 }
-@property --tw-outline-style {
+.bgHero::before {
+  content: "";
+  width: 66.666%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  background: linear-gradient(270deg, rgba(11, 18, 32, 0.062) 0%, #0b12203d 50%, #0b1220 85%);
+}
+@property --tw-border-style {
   syntax: "*";
   inherits: false;
   initial-value: solid;
@@ -358,12 +463,34 @@ body {
   syntax: "*";
   inherits: false;
 }
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
-      --tw-outline-style: solid;
       --tw-duration: initial;
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-font-weight: initial;
     }
   }
 }
