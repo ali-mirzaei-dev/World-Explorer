@@ -103,8 +103,7 @@ function cardRender(i) {
                          popiulation: ${populationExist}M
                      </span>
                  </div>
-             </div>
-`
+             </div>`
 
     cardsGrid.append(card)
 }
@@ -114,19 +113,36 @@ function emptyState() {
     cardsGrid.innerHTML = ""
     card = document.createElement("div")
     card.innerHTML = `
-            <h2>Nothing found!</h2>
-`
-
+            <h2>Nothing found!</h2>`
     empty.append(card)
 }
 
 
 
-const cardsToRender = 8
-for (let i = 0; i < cardsToRender; i++) {
-    cardRender(i)
-}
+const cardsToRender = [
+    "United States",
+    "United Kingdom",
+    "Japan",
+    "Canada",
+    "Germany",
+    "France",
+    "Italy",
+    "Australia"
+]
 
+let index = []
+cardsToRender.forEach((val, i) => {
+    finalData.forEach((item, t) => {
+        if (val.toLowerCase() == item.names?.common.toLowerCase()) {
+            index[i] = t
+        }
+    })
+
+})
+
+index.forEach((val) => {
+    cardRender(val)
+})
 
 // ------- SEARCH ENGINE ------- //
 const search = document.getElementById("search")
@@ -160,9 +176,9 @@ search.addEventListener("input", () => {
 
     if (searchedCountry === "" || searchedCountry === undefined) {
         cardsGrid.innerHTML = ""
-        for (let i = 0; i < cardsToRender; i++) {
-            cardRender(i)
-        }
+        index.forEach((val) => {
+            cardRender(val)
+        })
         foundCount = 8
     }
     counter.innerText = foundCount
