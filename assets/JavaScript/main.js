@@ -118,7 +118,7 @@ function emptyState() {
 }
 
 
-// ------- First Display ------- //
+// ------- FIRST DISPLAY ------- //
 const cardsToRender = [
     "United States",
     "United Kingdom",
@@ -148,8 +148,9 @@ index.forEach((val) => {
 const search = document.getElementById("search")
 const counter = document.getElementById("counter")
 let searchedCountry
+let foundCount
 search.addEventListener("input", () => {
-    let foundCount = 0
+    foundCount = 0
     cardsGrid.innerHTML = "";
     searchedCountry = search.value
     empty.classList.add("hidden");
@@ -171,8 +172,6 @@ search.addEventListener("input", () => {
         emptyState();
         empty.classList.remove("hidden");
     }
-
-    console.log(searchedCountry);
 
     if (searchedCountry === "" || searchedCountry === undefined) {
         cardsGrid.innerHTML = ""
@@ -197,10 +196,12 @@ const oceania = document.getElementById("oceania")
 
 // ------- all
 all.addEventListener("click", () => {
-    console.log(all.querySelector("span").textContent);
-    const selectValue = "all"
 
+    cardsGrid.innerHTML = ""
 
+    finalData.forEach((val,i) => {
+        cardRender(i)
+    })
 
 })
 
@@ -220,6 +221,8 @@ america.addEventListener("click", () => {
     americaCountries.forEach((val) => {
         cardRender(val)
     })
+    foundCount = americaCountries.length
+    counter.innerText = foundCount
 })
 
 // ------- africa
@@ -237,6 +240,9 @@ africa.addEventListener("click", () => {
     afrcanCountries.forEach((val) => {
         cardRender(val)
     })
+    foundCount = afrcanCountries.length
+    counter.innerText = foundCount
+
 })
 
 // ------- asia
@@ -253,7 +259,8 @@ asia.addEventListener("click", () => {
     asiaCountries.forEach((val) => {
         cardRender(val)
     })
-
+    foundCount = asiaCountries.length
+    counter.innerText = foundCount
 })
 
 // ------- europe
@@ -270,7 +277,8 @@ europe.addEventListener("click", () => {
     europeCountries.forEach((val) => {
         cardRender(val)
     })
-
+    foundCount = europeCountries.length
+    counter.innerText = foundCount
 })
 
 // ------- oceania
@@ -288,6 +296,8 @@ oceania.addEventListener("click", () => {
     oceaniaCountries.forEach((val) => {
         cardRender(val)
     })
+    foundCount = oceaniaCountries.length
+    counter.innerText = foundCount
 })
 
 
