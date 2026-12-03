@@ -139,7 +139,9 @@ search.addEventListener("input", () => {
     empty.classList.add("hidden");
 
     finalData.forEach((val, i) => {
-        if (val.names?.common.toLowerCase().includes(searchedCountry.toLowerCase()) || val.capitals?.[0]?.name?.toLowerCase().includes(searchedCountry.toLowerCase())) {
+        if (val.names?.common.toLowerCase().includes(searchedCountry.toLowerCase()) ||
+            val.capitals?.[0]?.name?.toLowerCase().includes(searchedCountry.toLowerCase()) ||
+            val.continents[0]?.toLowerCase().includes(searchedCountry.toLowerCase())) {
             cardRender(i)
             foundCount++
         };
@@ -215,8 +217,7 @@ search.addEventListener("input", () => {
 // ------- TEST AREA ------- //
 const logo = document.getElementById("logo")
 logo.addEventListener("click", () => {
-    // console.log(finalData[8]);
-    // console.log(finalData[8]);
+    console.log(finalData[8]);
 
 
 })
