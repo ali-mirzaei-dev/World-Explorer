@@ -118,7 +118,7 @@ function emptyState() {
 }
 
 
-
+// ------- First Display ------- //
 const cardsToRender = [
     "United States",
     "United Kingdom",
@@ -185,15 +185,110 @@ search.addEventListener("input", () => {
 
 })
 
+// ------- CONTINENTS SORT ------- //
+const all = document.getElementById("all")
+const america = document.getElementById("america")
+const africa = document.getElementById("africa")
+const asia = document.getElementById("asia")
+const europe = document.getElementById("europe")
+const oceania = document.getElementById("oceania")
 
 
 
+// ------- all
+all.addEventListener("click", () => {
+    console.log(all.querySelector("span").textContent);
+    const selectValue = "all"
 
 
 
+})
 
+// ------- america
+america.addEventListener("click", () => {
+    const selectValue1 = "north " + america.querySelector("span").textContent
+    const selectValue2 = "south " + america.querySelector("span").textContent
 
+    cardsGrid.innerHTML = ""
 
+    search.value = ""
+    const americaCountries = finalData.filter((val, i) => {
+        return val.continents[0]?.toLowerCase() == selectValue1 || val.continents[0]?.toLowerCase() == selectValue2
+    })
+        .map((val) => finalData.indexOf(val))
+
+    americaCountries.forEach((val) => {
+        cardRender(val)
+    })
+})
+
+// ------- africa
+africa.addEventListener("click", () => {
+    const selectValue = africa.querySelector("span").textContent
+    cardsGrid.innerHTML = ""
+
+    search.value = ""
+    const afrcanCountries = finalData.filter((val) => {
+        return val.continents[0]?.toLowerCase() == selectValue
+
+    })
+        .map((val) => finalData.indexOf(val))
+
+    afrcanCountries.forEach((val) => {
+        cardRender(val)
+    })
+})
+
+// ------- asia
+asia.addEventListener("click", () => {
+    const selectValue = asia.querySelector("span").textContent
+    cardsGrid.innerHTML = ""
+    search.value = ""
+    const asiaCountries = finalData.filter((val) => {
+        return val.continents[0]?.toLowerCase() == selectValue
+
+    })
+        .map((val) => finalData.indexOf(val))
+
+    asiaCountries.forEach((val) => {
+        cardRender(val)
+    })
+
+})
+
+// ------- europe
+europe.addEventListener("click", () => {
+    const selectValue = europe.querySelector("span").textContent
+    cardsGrid.innerHTML = ""
+    search.value = ""
+    const europeCountries = finalData.filter((val) => {
+        return val.continents[0]?.toLowerCase() == selectValue
+
+    })
+        .map((val) => finalData.indexOf(val))
+
+    europeCountries.forEach((val) => {
+        cardRender(val)
+    })
+
+})
+
+// ------- oceania
+oceania.addEventListener("click", () => {
+    const selectValue = oceania.querySelector("span").textContent
+    cardsGrid.innerHTML = ""
+
+    search.value = ""
+    const oceaniaCountries = finalData.filter((val) => {
+        return val.continents[0]?.toLowerCase() == selectValue
+
+    })
+        .map((val) => finalData.indexOf(val))
+
+    oceaniaCountries.forEach((val) => {
+        cardRender(val)
+    })
+})
 
 
 
