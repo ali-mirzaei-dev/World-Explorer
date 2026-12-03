@@ -139,7 +139,7 @@ search.addEventListener("input", () => {
     empty.classList.add("hidden");
 
     finalData.forEach((val, i) => {
-        if (val.names?.common.toLowerCase().includes(searchedCountry.toLowerCase())) {
+        if (val.names?.common.toLowerCase().includes(searchedCountry.toLowerCase()) || val.capitals?.[0]?.name?.toLowerCase().includes(searchedCountry.toLowerCase())) {
             cardRender(i)
             foundCount++
         };
