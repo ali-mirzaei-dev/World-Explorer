@@ -5,8 +5,6 @@ async function getCountries() {
     const cachedCountries = localStorage.getItem('countries');
 
     if (cachedCountries) {
-        // console.log('Loaded from localStorage');
-
         return JSON.parse(cachedCountries);
     }
 
@@ -31,38 +29,26 @@ async function getCountries() {
             }
 
             const data = await response.json();
-
             const batch = data.data.objects;
 
             countries.push(...batch);
 
             hasMore = data.data.meta.more;
             offset += data.data.meta.count;
-
-            // console.log(`Fetched ${countries.length} countries`);
         }
 
-        localStorage.setItem(
-            'countries',
-            JSON.stringify(countries)
-        );
-
-        // console.log('All countries saved successfully!');
+        localStorage.setItem('countries', JSON.stringify(countries));
 
         return countries;
 
     } catch (error) {
         console.error('API Error:', error);
-
         return [];
     }
 }
-getCountries().then((countries) => {
-    // console.log('Total countries:', countries.length);
-});
 
-
-const finalData = JSON.parse(localStorage.getItem('countries'))
+// Wait until countries are loaded
+const finalData = await getCountries();
 const cardsGrid = document.getElementById("cardsGrid")
 const empty = document.getElementById("empty")
 let card
