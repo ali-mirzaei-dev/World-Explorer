@@ -64,8 +64,8 @@ getCountries().then((countries) => {
 
 const finalData = JSON.parse(localStorage.getItem('countries'))
 const cardsGrid = document.getElementById("cardsGrid")
+const empty = document.getElementById("empty")
 let card
-
 
 // ------- RENDER FLAG ------- //
 function cardRender(i) {
@@ -109,33 +109,102 @@ function cardRender(i) {
     cardsGrid.append(card)
 }
 
+// ------- RENDER EMPTY STATE ------- //
+function emptyState() {
+    cardsGrid.innerHTML = ""
+    card = document.createElement("div")
+    card.innerHTML = `
+            <h2>Nothing found!</h2>
+`
+
+    empty.append(card)
+}
+
+
+
 const cardsToRender = 8
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 for (let i = 0; i < cardsToRender; i++) {
     cardRender(i)
 }
+
+
+// ------- SEARCH ENGINE ------- //
+const search = document.getElementById("search")
+const counter = document.getElementById("counter")
+let searchedCountry
+search.addEventListener("input", () => {
+    let foundCount = 0
+    cardsGrid.innerHTML = "";
+    searchedCountry = search.value
+    empty.classList.add("hidden");
+
+    finalData.forEach((val, i) => {
+        if (val.names?.common.toLowerCase().includes(searchedCountry.toLowerCase())) {
+            cardRender(i)
+            foundCount++
+        };
+        counter.innerText = foundCount
+
+    })
+
+
+    if (foundCount === 0) {
+        empty.innerHTML = "";
+        emptyState();
+        empty.classList.remove("hidden");
+    }
+
+    console.log(searchedCountry);
+
+    if (searchedCountry === "" || searchedCountry === undefined) {
+        cardsGrid.innerHTML = ""
+        for (let i = 0; i < cardsToRender; i++) {
+            cardRender(i)
+        }
+        foundCount = 8
+    }
+    counter.innerText = foundCount
+
+})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -147,7 +216,7 @@ for (let i = 0; i < cardsToRender; i++) {
 const logo = document.getElementById("logo")
 logo.addEventListener("click", () => {
     // console.log(finalData[8]);
-    console.log(finalData[8]);
+    // console.log(finalData[8]);
 
 
 })
