@@ -1,1 +1,75 @@
 @import "tailwindcss";
+
+@theme {
+    --color-primary: #14B8A6;
+    --color-primary-hover: #0D9488;
+    --color-accent: #22D3EE;
+
+    --color-background: #0B1220;
+    --color-surface: #1E293B;
+    --color-surface-hover: #334155;
+
+    --color-text: #F8FAFC;
+    --color-text-secondary: #94A3B8;
+    --color-text-black: #000000;
+
+    --color-border: #334155;
+}
+
+@layer base {
+    :root {
+        color-scheme: dark;
+    }
+
+    .light {
+        color-scheme: light;
+
+        --color-primary: #0EA5E9;
+        --color-primary-hover: #0284C7;
+        --color-accent: #6366F1;
+
+        --color-background: #F8FAFC;
+        --color-surface: #FFFFFF;
+        --color-surface-hover: #F1F5F9;
+
+        --color-text: #0F172A;
+        --color-text-secondary: #64748B;
+        --color-text-black: #ffffff;
+
+
+        --color-border: #E2E8F0;
+    }
+}
+
+
+@layer components {
+
+    .parent {
+        @apply w-full flex justify-center items-center
+    }
+
+    .divcontain {
+        @apply w-full flex justify-center content-start flex-wrap max-w-[1700px] px-3
+    }
+
+    @media (min-width:2000px) {
+        .divcontain {
+            @apply container
+        }
+    }
+
+    .activeTheme {
+        @apply bg-primary text-text-black
+    }
+
+}
+
+
+
+
+
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
