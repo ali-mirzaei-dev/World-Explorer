@@ -74,7 +74,7 @@ function cardRender(i) {
     populationExist = (populationExist / 1000000).toFixed(2);
 
     card = document.createElement("li")
-    card.className = "flex flex-col border border-border rounded-2xl cursor-pointer"
+    card.className = "flex flex-col border border-border rounded-2xl hover:-translate-y-1 duration-400 cursor-pointer"
     card.setAttribute("data-index", i)
     card.addEventListener("click", function () {
         detailPanel(this);
