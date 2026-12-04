@@ -178,17 +178,16 @@ const asia = document.getElementById("asia")
 const europe = document.getElementById("europe")
 const oceania = document.getElementById("oceania")
 
-
-
 // ------- all
 all.addEventListener("click", () => {
 
     cardsGrid.innerHTML = ""
 
-    finalData.forEach((val,i) => {
+    finalData.forEach((val, i) => {
         cardRender(i)
     })
-
+    foundCount = finalData.length
+    counter.innerText = foundCount
 })
 
 // ------- america
@@ -286,9 +285,42 @@ oceania.addEventListener("click", () => {
     counter.innerText = foundCount
 })
 
+// ------- THEME TOGGLE ------- //
+const lightMode = document.getElementById("lightMode")
+const darkMode = document.getElementById("darkMode")
+const darkHero = document.getElementById("darkHero")
+const lightHero = document.getElementById("lightHero")
+const body = document.querySelector("body")
+const heroSection = document.getElementById("heroSection")
 
+// ------- LIGHT MODE
+lightMode.addEventListener(("click"), () => {
 
+    if (!body.classList.contains("light")) {
+        body.classList.add("light")
+        lightMode.classList.add("activeTheme")
+        darkMode.classList.remove("activeTheme")
+        darkHero.classList.add("hidden")
+        lightHero.classList.remove("hidden")
+        heroSection.classList.remove("bgHeroDark")
+        heroSection.classList.add("bgHeroLight")
 
+    }
+
+})
+
+// ------- DARK MODE
+darkMode.addEventListener(("click"), () => {
+    if (body.classList.contains("light")) {
+        body.classList.remove("light")
+        lightMode.classList.remove("activeTheme")
+        darkMode.classList.add("activeTheme")
+        lightHero.classList.add("hidden")
+        darkHero.classList.remove("hidden")
+        heroSection.classList.add("bgHeroDark")
+        heroSection.classList.remove("bgHeroLight")
+    }
+})
 
 
 

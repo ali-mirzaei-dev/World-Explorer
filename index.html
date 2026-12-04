@@ -29,8 +29,8 @@
 
             <!--=======#-- THEME TOGGLE =======-->
             <div class="flex bg-surface border border-border rounded-full items-center *:text-lg *:rounded-full *:duration-500 *:hover:bg-surface-hover *:hover:cursor-pointer *:p-2">
-                <i class="icon"></i>
-                <i class="icon activeTheme"></i>
+                <i id="lightMode" class="icon"></i>
+                <i id="darkMode" class="icon activeTheme"></i>
             </div>
 
         </div>
@@ -48,7 +48,7 @@
         <section class="divcontain">
 
             <!--==================#2-1 HERO ==================-->
-            <section class="w-full bgHero flex flex-col px-10 relative gap-10">
+            <section id="heroSection" class="w-full bgHeroDark flex flex-col px-10 relative gap-10">
 
                 <!--=======#2-1-1 TOP =======-->
                 <div class="flex flex-col gap-2.5 w-1/2 pt-20">
@@ -100,7 +100,8 @@
                     </div> -->
                 </div>
 
-                <img class="absolute top-0 right-0 w-2/3 h-full object-cover -z-2" src="assets/Images/heroDark.jpg" alt="">
+                <img id="darkHero" class="absolute top-0 right-0 w-2/3 h-full object-cover -z-2" src="assets/Images/heroDark.jpg" alt="">
+                <img id="lightHero" class="absolute top-0 right-0 w-2/3 h-full object-cover -z-2 hidden" src="assets/Images/heroLight.webp" alt="">
 
             </section>
 
