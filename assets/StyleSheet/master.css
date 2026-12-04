@@ -12,6 +12,7 @@
     --color-text: #F8FAFC;
     --color-text-secondary: #94A3B8;
     --color-text-black: #000000;
+    --color-text-white: #ffffff;
 
     --color-border: #334155;
 }
@@ -35,6 +36,7 @@
         --color-text: #0F172A;
         --color-text-secondary: #64748B;
         --color-text-black: #ffffff;
+        --color-text-white: #000;
 
 
         --color-border: #E2E8F0;
@@ -90,6 +92,7 @@ body {
         z-index: -1;
         background: linear-gradient(180deg, rgba(11, 18, 32, 0.062) 0%, #0b12203d 50%, #0b1220 85%);
     }
+
     &::before {
         content: "";
         width: 66.666%;
@@ -114,6 +117,7 @@ body {
         z-index: -1;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.062) 0%, #ffffff3d 70%, #f8fafc 95%);
     }
+
     &::before {
         content: "";
         width: 66.666%;

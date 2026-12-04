@@ -67,6 +67,10 @@ function cardRender(i) {
 
     card = document.createElement("li")
     card.className = "flex flex-col border border-border rounded-2xl"
+    card.setAttribute("data-index", i)
+    card.addEventListener("click", function () {
+        detailPanel(this);
+    });
     card.innerHTML = `
              <img class="w-full h-40 object-cover rounded-t-2xl" src="${flagExist}" alt="">
 
@@ -92,6 +96,8 @@ function cardRender(i) {
              </div>`
 
     cardsGrid.append(card)
+
+
 }
 
 // ------- RENDER EMPTY STATE ------- //
@@ -322,6 +328,184 @@ darkMode.addEventListener(("click"), () => {
     }
 })
 
+
+
+
+// ------- DETAIL PANEL ------- //
+function detailPanel(element) {
+
+    const indexOfSelectedCountry = element.getAttribute("data-index")
+    const selectedCountry = finalData[indexOfSelectedCountry]
+    console.log(selectedCountry);
+
+
+    // ------- STORING DETAILS OF EACH COUNTRY
+    const detailFlag = selectedCountry.flag?.url_png || "assets/Images/placeHolder.PNG";
+    const detailName = selectedCountry.names?.common || "Unknown";
+    const detailOfficialName = selectedCountry.names?.official || "Unknown";
+    const detailContinent = selectedCountry.continents?.[0] || "Unknown";
+    const detailCapital = selectedCountry.capitals?.[0]?.name || "N/A";
+    let detailPopulation = selectedCountry.population || 0;
+    detailPopulation = (detailPopulation / 1000000).toFixed(2);
+    const detailArea = selectedCountry.area?.kilometers || "N/A";
+    const detailRegion = selectedCountry.region || "N/A";
+    const detailSubregion = selectedCountry.subregion || "N/A";
+    const detailLanguages = selectedCountry.languages?.[0]?.name || "N/A";
+    const detailCurrencies = selectedCountry.currencies?.[0]?.name || "N/A";
+    const detailTimezones = selectedCountry.timezones || [];
+    const detailBorder = selectedCountry.borders || [];
+    const borderCountriesAmount = detailBorder.length;
+    const detailDrivingSide = selectedCountry.cars?.driving_side || "N/A";
+    const detailStartOfWeek = selectedCountry.date?.start_of_week || "N/A";
+    const detailUNMember = selectedCountry.memberships?.un ?? false;
+    const detailLandlocked = selectedCountry.landlocked ?? false;
+
+    // ------- CREATING THE DETAIL PANEL
+    const detailPanelPopUp = document.createElement("div");
+    detailPanelPopUp.className = ` fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4`;
+    const detailPanel = document.createElement("div");
+    detailPanel.className = ` relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 p-6 shadow-2xl`;
+    detailPanel.innerHTML = `
+        <div class="space-y-8">
+
+            <!-- HEADER -->
+            <div class="flex flex-col sm:flex-row items-center gap-6 pr-10">
+                <img src="${detailFlag}" alt="Country Flag" class="w-40 rounded-lg shadow-md">
+
+                <div class="text-center sm:text-left">
+                    <h2 class="text-3xl text-black font-bold">${detailName}</h2>
+                    <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">${detailOfficialName}</p>
+                    <span class="inline-block mt-3 rounded-full bg-blue-100 dark:bg-blue-950 px-3 py-1 text-sm text-blue-600 dark:text-blue-400">${detailContinent}</span>
+                </div>
+            </div>
+
+            <!-- OVERVIEW -->
+            <section>
+                <h3 class="mb-4 text-xl text-black font-semibold">Overview</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Capital</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailCapital}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Population</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailPopulation} Million</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Area</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailArea} km²</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Region</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailRegion}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Subregion</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailSubregion}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Languages</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailLanguages}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4 sm:col-span-2">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Currencies</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailCurrencies}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4 sm:col-span-2">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Timezones</p>
+                        <p class="mt-1 text-zinc-500 dark:text-zinc-400 font-semibold">${detailTimezones}</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- GEOGRAPHY -->
+            <section>
+                <h3 class="mb-4 text-xl text-black dark:text-white font-semibold">Geography</h3>
+
+                <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Border Countries</p>
+                        <span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">${borderCountriesAmount} Countries</span>
+                    </div>
+
+                    <div id="borderCountriesContainer" class="mt-3 flex flex-wrap gap-2">
+                        <!-- Border country buttons will be added here -->
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ADDITIONAL INFORMATION -->
+            <section>
+                <h3 class="mb-4 text-xl text-black font-semibold">Additional Information</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 *:capitalize">
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Driving Side</p>
+                        <p class="mt-1 text-zinc-500 font-semibold">${detailDrivingSide}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Start of Week</p>
+                        <p class="mt-1 text-zinc-500 font-semibold">${detailStartOfWeek}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">UN Member</p>
+                        <p class="mt-1 text-zinc-500 font-semibold">${detailUNMember}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-zinc-100 dark:bg-zinc-800 p-4">
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Landlocked</p>
+                        <p class="mt-1 text-zinc-500 font-semibold">${detailLandlocked}</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>`
+
+    // ------- ADD BORDERING COUNTRIES 
+    const borderCountriesContainer = detailPanel.querySelector("#borderCountriesContainer");
+    detailBorder.forEach((border) => {
+        const borderBtn = document.createElement("button");
+        borderBtn.className = ` rounded-lg bg-white dark:bg-zinc-700 px-3 py-2 text-black/60 text-sm font-medium hover:bg-zinc-200 dark:hover:bg-zinc-600`;
+        borderBtn.textContent = border;
+        borderCountriesContainer.append(borderBtn);
+    });
+
+    // ------- CLOSING THE DETAIL PANEL POP UP 
+    const closeBtn = document.createElement("button");
+    closeBtn.className = ` absolute right-4 top-4 size-9 rounded-full bg-zinc-100 dark:bg-zinc-800 text-xl`;
+    closeBtn.innerHTML = "&times;";
+    closeBtn.setAttribute("aria-label", "Close details");
+
+    closeBtn.addEventListener("click", () => {
+        detailPanelPopUp.remove();
+    });
+
+    detailPanelPopUp.addEventListener("click", (e) => {
+        if (e.target === detailPanelPopUp) {
+            detailPanelPopUp.remove();
+        }
+    });
+
+    detailPanel.append(closeBtn);
+    detailPanelPopUp.append(detailPanel);
+    document.body.append(detailPanelPopUp);
+}
 
 
 
