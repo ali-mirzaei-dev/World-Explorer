@@ -47,7 +47,15 @@ async function getCountries() {
     }
 }
 
-// Wait until countries are loaded
+
+
+
+
+
+
+
+
+
 const finalData = await getCountries();
 const cardsGrid = document.getElementById("cardsGrid")
 const empty = document.getElementById("empty")
@@ -96,8 +104,6 @@ function cardRender(i) {
              </div>`
 
     cardsGrid.append(card)
-
-
 }
 
 // ------- RENDER EMPTY STATE ------- //
@@ -108,7 +114,6 @@ function emptyState() {
             <h2>Nothing found!</h2>`
     empty.append(card)
 }
-
 
 // ------- FIRST DISPLAY ------- //
 const cardsToRender = [
@@ -129,7 +134,6 @@ cardsToRender.forEach((val, i) => {
             index[i] = t
         }
     })
-
 })
 
 index.forEach((val) => {
@@ -155,7 +159,6 @@ search.addEventListener("input", () => {
             foundCount++
         };
         counter.innerText = foundCount
-
     })
 
 
@@ -173,7 +176,6 @@ search.addEventListener("input", () => {
         foundCount = 8
     }
     counter.innerText = foundCount
-
 })
 
 // ------- CONTINENTS SORT ------- //
@@ -185,7 +187,6 @@ const europe = document.getElementById("europe")
 const oceania = document.getElementById("oceania")
 const liParent = document.getElementById("liParent")
 const allLi = liParent.querySelectorAll("li")
-
 
 // ------- all
 all.addEventListener("click", () => {
@@ -254,7 +255,6 @@ africa.addEventListener("click", () => {
         val.classList.remove("activeTheme")
     })
     africa.classList.add("activeTheme")
-
 })
 
 // ------- asia
@@ -349,9 +349,7 @@ lightMode.addEventListener(("click"), () => {
         lightHero.classList.remove("hidden")
         heroSection.classList.remove("bgHeroDark")
         heroSection.classList.add("bgHeroLight")
-
     }
-
 })
 
 // ------- DARK MODE
@@ -367,16 +365,11 @@ darkMode.addEventListener(("click"), () => {
     }
 })
 
-
-
-
 // ------- DETAIL PANEL ------- //
 function detailPanel(element) {
 
     const indexOfSelectedCountry = element.getAttribute("data-index")
     const selectedCountry = finalData[indexOfSelectedCountry]
-    console.log(selectedCountry);
-
 
     // ------- STORING DETAILS OF EACH COUNTRY
     const detailFlag = selectedCountry.flag?.url_png || "assets/Images/placeHolder.PNG";
@@ -563,39 +556,4 @@ goToTop.addEventListener("click", () => {
         top: 0,
         behavior: "smooth"
     })
-})
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// ------- TEST AREA ------- //
-const logo = document.getElementById("logo")
-logo.addEventListener("click", () => {
-    console.log(finalData[8]);
-
-
 })
