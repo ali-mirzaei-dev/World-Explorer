@@ -62,8 +62,8 @@
 
     /* -------------------------------------------------------------------- */
     .activeTheme {
-        @apply bg-primary text-text-black font-bold
-        /* @apply bg-primary! text-text-black! font-bold */
+        /* @apply bg-primary text-text-black font-bold */
+        @apply bg-primary! text-text-black! font-bold
     }
 
     /* -------------------------------------------------------------------- */

@@ -183,6 +183,9 @@ const africa = document.getElementById("africa")
 const asia = document.getElementById("asia")
 const europe = document.getElementById("europe")
 const oceania = document.getElementById("oceania")
+const liParent = document.getElementById("liParent")
+const allLi = liParent.querySelectorAll("li")
+
 
 // ------- all
 all.addEventListener("click", () => {
@@ -194,6 +197,12 @@ all.addEventListener("click", () => {
     })
     foundCount = finalData.length
     counter.innerText = foundCount
+
+    allLi.forEach((val) => {
+        val.classList.remove("activeTheme")
+    })
+
+    all.classList.add("activeTheme")
 })
 
 // ------- america
@@ -212,8 +221,14 @@ america.addEventListener("click", () => {
     americaCountries.forEach((val) => {
         cardRender(val)
     })
+
     foundCount = americaCountries.length
     counter.innerText = foundCount
+
+    allLi.forEach((val) => {
+        val.classList.remove("activeTheme")
+    })
+    america.classList.add("activeTheme")
 })
 
 // ------- africa
@@ -231,8 +246,14 @@ africa.addEventListener("click", () => {
     afrcanCountries.forEach((val) => {
         cardRender(val)
     })
+
     foundCount = afrcanCountries.length
     counter.innerText = foundCount
+
+    allLi.forEach((val) => {
+        val.classList.remove("activeTheme")
+    })
+    africa.classList.add("activeTheme")
 
 })
 
@@ -250,8 +271,14 @@ asia.addEventListener("click", () => {
     asiaCountries.forEach((val) => {
         cardRender(val)
     })
+
     foundCount = asiaCountries.length
     counter.innerText = foundCount
+
+    allLi.forEach((val) => {
+        val.classList.remove("activeTheme")
+    })
+    asia.classList.add("activeTheme")
 })
 
 // ------- europe
@@ -268,8 +295,14 @@ europe.addEventListener("click", () => {
     europeCountries.forEach((val) => {
         cardRender(val)
     })
+
     foundCount = europeCountries.length
     counter.innerText = foundCount
+
+    allLi.forEach((val) => {
+        val.classList.remove("activeTheme")
+    })
+    europe.classList.add("activeTheme")
 })
 
 // ------- oceania
@@ -287,8 +320,14 @@ oceania.addEventListener("click", () => {
     oceaniaCountries.forEach((val) => {
         cardRender(val)
     })
+
     foundCount = oceaniaCountries.length
     counter.innerText = foundCount
+
+    allLi.forEach((val) => {
+        val.classList.remove("activeTheme")
+    })
+    oceania.classList.add("activeTheme")
 })
 
 // ------- THEME TOGGLE ------- //
