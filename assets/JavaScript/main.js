@@ -90,7 +90,7 @@ function cardRender(i) {
 
                      <span>
                          <i class="icon text-text!"></i>
-                         popiulation: ${populationExist}M
+                         population: ${populationExist}M
                      </span>
                  </div>
              </div>`
@@ -488,7 +488,7 @@ function detailPanel(element) {
 
     // ------- CLOSING THE DETAIL PANEL POP UP 
     const closeBtn = document.createElement("button");
-    closeBtn.className = ` absolute right-4 top-4 size-9 rounded-full bg-zinc-100 dark:bg-zinc-800 text-xl`;
+    closeBtn.className = ` absolute right-4 top-4 size-9 rounded-full bg-zinc-100 dark:bg-black text-black cursor-pointer hover:bg-black duration-400 hover:text-white text-xl`;
     closeBtn.innerHTML = "&times;";
     closeBtn.setAttribute("aria-label", "Close details");
 
@@ -507,8 +507,24 @@ function detailPanel(element) {
     document.body.append(detailPanelPopUp);
 }
 
+// ------- GO TO TOP ------- //
+const goToTop = document.getElementById("goToTop")
 
+addEventListener("scroll", () => {
+    const topDistance = pageYOffset
+    if (topDistance >= 300) {
+        goToTop.classList.remove("hidden")
+    } else {
+        goToTop.classList.add("hidden")
+    }
+})
 
+goToTop.addEventListener("click", () => {
+    scrollTo({
+        top: 0,
+        behavior: "smooth"
+    })
+})
 
 
 

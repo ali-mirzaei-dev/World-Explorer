@@ -36,6 +36,8 @@
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
     --font-weight-medium: 500;
@@ -233,11 +235,20 @@
   .right-4 {
     right: calc(var(--spacing) * 4);
   }
+  .right-5 {
+    right: calc(var(--spacing) * 5);
+  }
+  .bottom-10 {
+    bottom: calc(var(--spacing) * 10);
+  }
   .-z-2 {
     z-index: calc(2 * -1);
   }
   .z-50 {
     z-index: 50;
+  }
+  .z-100 {
+    z-index: 100;
   }
   .mt-1 {
     margin-top: var(--spacing);
@@ -317,6 +328,9 @@
   }
   .border-collapse {
     border-collapse: collapse;
+  }
+  .cursor-pointer {
+    cursor: pointer;
   }
   .resize {
     resize: both;
@@ -426,6 +440,9 @@
   .bg-surface {
     background-color: var(--color-surface);
   }
+  .bg-surface-hover {
+    background-color: var(--color-surface-hover);
+  }
   .bg-white {
     background-color: var(--color-white);
   }
@@ -434,6 +451,9 @@
   }
   .object-cover {
     object-fit: cover;
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
   }
   .p-4 {
     padding: calc(var(--spacing) * 4);
@@ -500,6 +520,10 @@
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
   .text-6xl {
     font-size: var(--text-6xl);
     line-height: var(--tw-leading, var(--text-6xl--line-height));
@@ -538,19 +562,10 @@
   .text-black {
     color: var(--color-black);
   }
-  .text-black\! {
-    color: var(--color-black) !important;
-  }
   .text-black\/60 {
     color: color-mix(in srgb, #000 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-black) 60%, transparent);
-    }
-  }
-  .text-black\/80 {
-    color: color-mix(in srgb, #000 80%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-black) 80%, transparent);
     }
   }
   .text-blue-600 {
@@ -562,14 +577,8 @@
   .text-text\! {
     color: var(--color-text) !important;
   }
-  .text-text-black {
-    color: var(--color-text-black);
-  }
   .text-text-secondary {
     color: var(--color-text-secondary);
-  }
-  .text-text-white {
-    color: var(--color-text-white);
   }
   .text-zinc-500 {
     color: var(--color-zinc-500);
@@ -600,6 +609,18 @@
   .backdrop-filter {
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  .duration-400 {
+    --tw-duration: 400ms;
+    transition-duration: 400ms;
+  }
+  .duration-500 {
+    --tw-duration: 500ms;
+    transition-duration: 500ms;
   }
   :is(.\*\:flex > *) {
     display: flex;
@@ -656,8 +677,20 @@
     color: var(--color-text-secondary);
   }
   @media (hover: hover) {
+    .hover\:scale-105:hover {
+      --tw-scale-x: 105%;
+      --tw-scale-y: 105%;
+      --tw-scale-z: 105%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+    .hover\:bg-black:hover {
+      background-color: var(--color-black);
+    }
     .hover\:bg-zinc-200:hover {
       background-color: var(--color-zinc-200);
+    }
+    .hover\:text-white:hover {
+      color: var(--color-white);
     }
     :is(.\*\:hover\:-translate-y-1 > *):hover {
       --tw-translate-y: calc(var(--spacing) * -1);
@@ -710,6 +743,9 @@
     }
   }
   @media (prefers-color-scheme: dark) {
+    .dark\:bg-black {
+      background-color: var(--color-black);
+    }
     .dark\:bg-blue-950 {
       background-color: var(--color-blue-950);
     }
@@ -721,12 +757,6 @@
     }
     .dark\:bg-zinc-900 {
       background-color: var(--color-zinc-900);
-    }
-    .dark\:text-black {
-      color: var(--color-black);
-    }
-    .dark\:text-black\! {
-      color: var(--color-black) !important;
     }
     .dark\:text-blue-400 {
       color: var(--color-blue-400);
@@ -804,6 +834,9 @@
     font-weight: var(--font-weight-bold);
     color: var(--color-text-black);
   }
+}
+html {
+  scroll-behavior: smooth;
 }
 body {
   background-color: var(--color-background);
@@ -973,6 +1006,21 @@ body {
   syntax: "*";
   inherits: false;
 }
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;
@@ -1019,6 +1067,9 @@ body {
       --tw-backdrop-saturate: initial;
       --tw-backdrop-sepia: initial;
       --tw-duration: initial;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
       --tw-translate-x: 0;
       --tw-translate-y: 0;
       --tw-translate-z: 0;
